@@ -1,4 +1,4 @@
 #!/bin/bash
 clear
 
-g++ src/pcie-tester.cpp -o pcie-tester
+g++ -Wno-int-to-pointer-cast src/pcie-tester.cpp -o pcie-tester
