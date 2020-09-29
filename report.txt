@@ -44,7 +44,7 @@ $ lspci -Dk -s 0000:01:00.0
 0000:01:00.0 Serial controller: MosChip Semiconductor Technology Ltd. PCIe 9912 Multi-I/O Controller
 	Subsystem: Device a000:1000
 
-There are no driver assigned any more. We need some more info on it:
+There is no driver assigned any more. We need some more info on it:
 
 $ sudo lspci -v -s 0000:01:00.0
 01:00.0 Serial controller: MosChip Semiconductor Technology Ltd. PCIe 9912 Multi-I/O Controller (prog-if 02 [16550])

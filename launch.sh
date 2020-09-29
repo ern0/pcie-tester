@@ -7,4 +7,4 @@ then
 	exit 0
 fi
 
-./pcie-tester 0xf7105000 256 0x70 1
+./pcie-tester 0xf7105000 0x300 0x300 65
