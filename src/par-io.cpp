@@ -53,15 +53,15 @@ void procArgs(int argc, char* argv[]) {
 int main(int argc, char* argv[]) {
 	
 	procArgs(argc, argv);
-	
-	for (int i = 0; i < 999; i += 3) {
+
+	for (int i = 0; i < 999; i += 4) {
 		pwm(i);
 	}
 
 	outb(0xff, port);
-	usleep(200 * 1000);
+	usleep(400 * 1000);
 	
-	for (int i = 999; i > 0; i -= 4) {
+	for (int i = 999; i > 0; i -= 5) {
 		pwm(i);
 	}
 	
