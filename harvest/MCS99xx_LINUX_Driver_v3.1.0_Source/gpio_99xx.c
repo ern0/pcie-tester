@@ -54,17 +54,7 @@ int main(int argc, char* argv[])
 
 	int devfd;
 
-	while (1) {
-
-		printf("Please input the port of MCS99xx. (ex. /dev/ttyF0):");
-		scanf("%s", dev);
-
-		if (memcmp(dev, "/dev/ttyF", 9) != 0)
-			printf("Wrong input!!\n");
-		else
-			break;
-	}
-
+	strcpy(dev, "/dev/lp1");
 	devfd = open(dev, O_RDWR);
 	
 	if (devfd == -1) {
