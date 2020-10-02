@@ -1,4 +1,6 @@
-pcie-tester
-par-io
 *.geany
 ?
+
+pcie-tester
+par-io
+par-mem

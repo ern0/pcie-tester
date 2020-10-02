@@ -10,7 +10,7 @@ static int port;
 
 
 void about() {
-	fprintf(stderr,"par: ");
+	fprintf(stderr,"par-io: ");
 } // about()
 
 
@@ -29,7 +29,7 @@ void procArgs(int argc, char* argv[]) {
 	
 	if (argc != 2) {
 		about();
-		fprintf(stderr, "par <port> \n");
+		fprintf(stderr, "par-io <port> \n");
 		exit(0);
 	}
 	

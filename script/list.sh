@@ -7,5 +7,5 @@ then
 	exit 0
 fi
 
-lspci -Dk -s 0000:01:00
+lspci -v -Dk -s 0000:01:00
 #lspci -v -s 0000:01:00
