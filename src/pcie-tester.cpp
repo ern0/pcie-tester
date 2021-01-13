@@ -11,16 +11,21 @@ static uint32_t* memory;
 static size_t dumpOffset;
 static int setOffset;
 static uint32_t setValue;
+static uint32_t addressInt;
 
 static const int size = 32;
 
 enum {
-	P_ADDRESS = 1,
+	P_MEM_FILE = 1,
+	P_ADDRESS,
 	P_DUMP_OFFSET,
 	P_SET_OFFSET,
-	P_SET_VALUE,
-	P_ALL_ARGS_SET
+	P_SET_VALUE
 };
+
+static const int P_MANDATORY_ARGS_SET = P_DUMP_OFFSET + 1;
+static const int P_ALL_ARGS_SET = P_SET_VALUE + 1;
+
 
 void about() {
 	fprintf(stderr,"pcie-tester: ");
@@ -29,11 +34,11 @@ void about() {
 
 void procArgs(int argc, char* argv[]) {
 	
-	if ((argc != 3) && (argc != 5)) {
+	if ((argc != P_MANDATORY_ARGS_SET) && (argc != P_ALL_ARGS_SET)) {
 		about();
 		fprintf(
 			stderr,
-			"pcie-tester <address> <dump_offset> [<set_offset> <set_value_32>] \n"
+			"pcie-tester <mem_file> <address> <dump_offset> [<set_offset> <set_value_32>] \n"
 		);
 		exit(0);
 	}
@@ -55,7 +60,7 @@ void procArgs(int argc, char* argv[]) {
 		
 	} // if write
 
-	uint32_t addressInt = strtol(argv[P_ADDRESS], NULL, 0);
+	addressInt = strtol(argv[P_ADDRESS], NULL, 0);
 	if (addressInt == 0) {
 		about();
 		fprintf(stderr,"invalid address: %s \n", argv[P_ADDRESS]);
@@ -69,10 +74,10 @@ void procArgs(int argc, char* argv[]) {
 		exit(1);
 	}
 	
-	int fd = open("/dev/mem", O_RDWR | O_SYNC);
+	int fd = open(argv[P_MEM_FILE], O_RDWR | O_SYNC);
 	if (fd == -1) {
 		about();
-		fprintf(stderr,"can't open mem file: ");
+		fprintf(stderr,"can't open %s: ", argv[P_MEM_FILE]);
 		perror("");
 		exit(1);
 	}
@@ -80,14 +85,14 @@ void procArgs(int argc, char* argv[]) {
 	void* addressPtr = (void*)addressInt;
 	
 	memory = (uint32_t*)mmap(
-		addressPtr, 
-		size, 
+		0, 
+		4096, 
 		PROT_READ | PROT_WRITE,
 		MAP_SHARED,
 		fd,
 		0
 	);
-	
+		
 	if (memory == MAP_FAILED) {
 		about();
 		fprintf(stderr,"can't map memory - ");
@@ -111,14 +116,14 @@ void readPci() {
 
 	if (setOffset != -1) {
 		printf(
-			"mem[ %d ($%X) ] := %d (%02X%02X:%02X%02X) \n"
+			"mem[ +$%X (+%d) ] := $%02X%02X:%02X%02X (%d) \n"
 			,setOffset
 			,setOffset
-			,setValue
 			,(setValue >> 24) & 0xff
 			,(setValue >> 16) & 0xff
 			,(setValue >> 8) & 0xff
 			,(setValue >> 0) & 0xff			
+			,setValue
 		);
 	}
 	
@@ -147,6 +152,7 @@ void readPci() {
 int main(int argc, char* argv[]) {
 
 	procArgs(argc, argv);
+	printf("mem=$%04x:%04x \n", addressInt >> 16, addressInt & 0xffff);
 	writeValue();
 	readPci();
 

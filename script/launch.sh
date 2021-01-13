@@ -7,6 +7,19 @@ then
 	exit 0
 fi
 
-#./pcie-tester 0xf7105000 0x300 0x300 65
+
+DEV=/sys/bus/pci/devices/0000\:01\:00.2/resource2
+ls -l $DEV
+
+if false; then
+
+./pcie-tester $DEV 0xf7000000 0x300 0x300 $((1 + $RANDOM % 99))
+./pcie-tester $DEV 0xf7101000 0x300
+
+./pcie-tester $DEV 0xf7000000 0x300 0x300 0
+./pcie-tester $DEV 0xf7101000 0x300
+
+fi
+
 #./par-io 0xe010
-./par-mem 0xf7101000
+./par-mem $DEV 0xf7000000
