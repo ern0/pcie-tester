@@ -9,17 +9,14 @@ fi
 
 
 DEV=/sys/bus/pci/devices/0000\:01\:00.2/resource2
+ADDR=0xf7100000
+OFFS=0x300
 ls -l $DEV
 
-if false; then
-
-./pcie-tester $DEV 0xf7000000 0x300 0x300 $((1 + $RANDOM % 99))
-./pcie-tester $DEV 0xf7101000 0x300
-
-./pcie-tester $DEV 0xf7000000 0x300 0x300 0
-./pcie-tester $DEV 0xf7101000 0x300
-
-fi
+./pcie-tester $DEV $ADDR $OFFS 0x000 0xffffffff
+sleep 1
+./pcie-tester $DEV $ADDR $OFFS 0x000 0
+sleep 1
 
 #./par-io 0xe010
-./par-mem $DEV 0xf7000000
+./par-mem $DEV $OFFS
